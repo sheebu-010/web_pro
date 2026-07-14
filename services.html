@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Local Service Finder</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Local Service Finder
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="history.html">Bookings</a>
+</nav>
+
+</header>
+
+<section class="services">
+
+<h2>Choose Your Service</h2>
+
+<input
+type="text"
+id="searchBox"
+placeholder="Search service..."
+style="width:100%;padding:12px;margin:20px 0;border-radius:8px;border:1px solid #ccc;"
+>
+
+<div class="card-container" id="serviceContainer">
+
+<div class="card">
+<h3>🔧 Plumber</h3>
+<p>Starting ₹299</p>
+<p>⭐ 4.8</p>
+<p style="color:green;">Available Now</p>
+
+<a href="provider.html?service=Plumber">
+View Provider
+</a>
+</div>
+
+<div class="card">
+<h3>💡 Electrician</h3>
+<p>Starting ₹399</p>
+<p>⭐ 4.9</p>
+<p style="color:green;">Available</p>
+
+<a href="provider.html?service=Electrician">
+View Provider
+</a>
+</div>
+
+<div class="card">
+<h3>🧹 House Cleaning</h3>
+<p>Starting ₹599</p>
+<p>⭐ 4.7</p>
+<p style="color:green;">Available</p>
+
+<a href="provider.html?service=Cleaning">
+View Provider
+</a>
+</div>
+
+<div class="card">
+<h3>❄ AC Repair</h3>
+<p>Starting ₹699</p>
+<p>⭐ 4.9</p>
+<p style="color:red;">Busy</p>
+
+<a href="provider.html?service=AC Repair">
+View Provider
+</a>
+</div>
+
+<div class="card">
+<h3>🎨 Painter</h3>
+<p>Starting ₹499</p>
+<p>⭐ 4.6</p>
+
+<a href="provider.html?service=Painter">
+View Provider
+</a>
+</div>
+
+<div class="card">
+<h3>🪚 Carpenter</h3>
+<p>Starting ₹599</p>
+<p>⭐ 4.8</p>
+
+<a href="provider.html?service=Carpenter">
+View Provider
+</a>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Local Service Finder</p>
+
+</footer>
+
+<script>
+
+const search=document.getElementById("searchBox");
+
+search.addEventListener("keyup",()=>{
+
+let filter=search.value.toUpperCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let txt=card.innerText.toUpperCase();
+
+card.style.display=
+txt.includes(filter)
+?
+"block"
+:
+"none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
